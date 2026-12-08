@@ -1,0 +1,284 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #161616;
+  color: #e8e7f1;
+}
+
+.navbar {
+  width: 100%;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #3a3636;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #7257d9;
+  text-decoration: none;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #e8e7f1;
+  font-size: 14px;
+}
+
+.navbar nav a:hover {
+  color: #7257d9;
+}
+
+.navbar nav .login-btn {
+  background: #7257d9;
+  color: white;
+  padding: 11px 22px;
+  border-radius: 8px;
+}
+
+.hero {
+  min-height: 520px;
+  padding: 80px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.hero-content {
+  max-width: 530px;
+}
+
+.tagline {
+  color: #7257d9;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  color: #e8e7f1;
+  margin: 20px 0;
+}
+
+.hero-content p {
+  color: #777287;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 13px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.primary-btn {
+  background: #7257d9;
+  color: white;
+}
+
+.secondary-btn {
+  border: 1px solid #ddd7f2;
+  color: #7257d9;
+}
+
+.primary-btn:hover {
+  background: #6045c4;
+}
+
+.secondary-btn:hover {
+  background: #f5f2ff;
+}
+
+.hero-image {
+  width: 380px;
+  height: 300px;
+  background: #d4d0f6;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-card {
+  width: 230px;
+  padding: 35px 20px;
+  background: white;
+  color: #7257d9;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(50, 35, 100, 0.08);
+}
+
+.image-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 18px;
+  background: #eee9ff;
+  color: #7257d9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.image-card h3 {
+  margin-bottom: 10px;
+}
+
+.image-card p {
+  color: #777287;
+  font-size: 13px;
+}
+
+.features {
+  padding: 70px 8%;
+  background: #161616;
+  border-top: 1px solid #3a3636;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: #777287;
+  font-size: 14px;
+}
+
+.feature-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  background: #d4d0f6;
+  padding: 30px 25px;
+  border: 1px solid #d1bdf5;
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(50, 35, 100, 0.06);
+}
+
+.feature-icon {
+  width: 45px;
+  height: 45px;
+  background: #ffffff;
+  color: #7257d9;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  margin-bottom: 12px;
+  font-size: 17px;
+  color: #7257d9;
+}
+
+.feature-card p {
+  color: #777287;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777287;
+  border-top: 1px solid #3a3636;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 7%;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .feature-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .navbar nav {
+    gap: 12px;
+  }
+
+  .navbar nav a {
+    font-size: 12px;
+  }
+
+  .navbar nav .login-btn {
+    padding: 9px 13px;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+}
