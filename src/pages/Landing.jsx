@@ -29,12 +29,10 @@ function Landing() {
             </div>
           </div>
 
-          <div className="hero-image">
-            <div className="image-card">
-              <div className="image-icon">✓</div>
-              <h3>Stay on track!</h3>
-              <p>One task at a time.</p>
-            </div>
+          <div className="image-card">
+            <div className="image-icon">✓</div>
+            <h3>Stay on track!</h3>
+            <p>One task at a time.</p>
           </div>
         </section>
 
