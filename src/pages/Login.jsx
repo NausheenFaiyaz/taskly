@@ -24,7 +24,7 @@ function Login() {
       setMessage("Invalid email or password.");
       return;
     }
-    localStorage.setItem("currenTodoUser", loggedInUser.id);
+    localStorage.setItem("currentTodoUser", loggedInUser.id);
     navigate("/dashboard");
   }
 
@@ -63,7 +63,9 @@ function Login() {
             />
           </div>
 
-          <p className="form-message" id="loginMessage"></p>
+          <p className="form-message" id="loginMessage">
+            {message}
+          </p>
 
           <button type="submit" className="auth-btn">
             Login
