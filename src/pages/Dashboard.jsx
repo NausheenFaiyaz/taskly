@@ -1,12 +1,10 @@
-import React from "react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import TodoItem from "../components/TodoItem";
 import TodoForm from "../components/TodoForm";
 import UserCard from "../components/UserCard";
-
-import "../styles/dashboard.css";
+import Button from "../components/Button";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -19,7 +17,9 @@ function Dashboard() {
   });
 
   const [task, setTask] = useState("");
-  const [currentUserId] = useState(() => localStorage.getItem("currentTodoUser"));
+  const [currentUserId] = useState(() =>
+    localStorage.getItem("currentTodoUser"),
+  );
 
   const currentUser = users.find((user) => user.id === currentUserId);
 
@@ -37,12 +37,24 @@ function Dashboard() {
   }, [todos]);
 
   function handleAddTodo(newTask) {
+    const alreadyExists = todos.some(
+      (todo) =>
+        todo.userId === currentUserId &&
+        todo.text.trim().toLowerCase() === newTask.trim().toLowerCase(),
+    );
+
+    if (alreadyExists) {
+      alert("This todo already exists!");
+      return;
+    }
+
     const newTodo = {
       id: crypto.randomUUID(),
       userId: currentUserId,
       text: newTask,
       completed: false,
     };
+
     setTodos((prevTodos) => [...prevTodos, newTodo]);
   }
 
@@ -93,16 +105,15 @@ function Dashboard() {
         <div className="user-info">
           <span className="current-user">Welcome, {currentUser.username}</span>
 
-          <button className="logout-btn" onClick={handleLogout}>
+          <Button className="logout-btn" onClick={handleLogout}>
             Logout
-          </button>
+          </Button>
         </div>
       </header>
 
-      {/* Admin View Toggle */}
       {isAdmin && (
         <div className="admin-view-toggle">
-          <button
+          <Button
             className={`personal-view-btn ${
               adminView === "personal" ? "active" : ""
             }`}
@@ -112,9 +123,9 @@ function Dashboard() {
             }}
           >
             My Todos
-          </button>
+          </Button>
 
-          <button
+          <Button
             className={`admin-view-btn ${
               adminView === "admin" ? "active" : ""
             }`}
@@ -124,16 +135,14 @@ function Dashboard() {
             }}
           >
             Admin Preview
-          </button>
+          </Button>
         </div>
       )}
-
-      {/* Todo Input - Personal View Only */}
+      
       {!isAdminPreview && (
         <TodoForm task={task} setTask={setTask} onAdd={handleAddTodo} />
       )}
-
-      {/* Admin Preview */}
+     
       {isAdminPreview && (
         <section className="admin-preview-section">
           {!selectedPreviewUserId ? (
@@ -161,12 +170,12 @@ function Dashboard() {
             </>
           ) : (
             <div className="selected-user-section">
-              <button
+              <Button
                 className="back-btn"
                 onClick={() => setSelectedPreviewUserId(null)}
               >
                 ← Back to Users
-              </button>
+              </Button>
 
               <h2>{selectedUser?.username}'s Todos</h2>
 
@@ -184,7 +193,6 @@ function Dashboard() {
         </section>
       )}
 
-      {/* Personal Todo List */}
       {!isAdminPreview && (
         <ul className="todoList">
           {visibleTodos.map((todo) => (
