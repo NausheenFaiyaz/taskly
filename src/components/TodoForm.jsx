@@ -1,3 +1,5 @@
+import Button from "./Button";
+
 function TodoForm({ task, setTask, onAdd }) {
   function handleSubmit(e) {
     e.preventDefault();
@@ -21,9 +23,9 @@ function TodoForm({ task, setTask, onAdd }) {
         placeholder="Enter a new task..."
       />
 
-      <button type="submit" className="addBtn">
+      <Button type="submit" className="addBtn">
         Add
-      </button>
+      </Button>
     </form>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Button from "./Button";
 
 function TodoItem({ todo, onToggle, onEdit, onDelete, readOnly }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -39,17 +40,17 @@ function TodoItem({ todo, onToggle, onEdit, onDelete, readOnly }) {
       )}
       {!readOnly && (
         <div>
-          <button className="done" onClick={() => onToggle(todo.id)}>
+          <Button className="done" onClick={() => onToggle(todo.id)}>
             {" "}
             Done{" "}
-          </button>
+          </Button>
           {isEditing ? (
-            <button className="save" onClick={handleSave}>
+            <Button className="save" onClick={handleSave}>
               {" "}
               Save
-            </button>
+            </Button>
           ) : (
-            <button
+            <Button
               className="edit"
               onClick={() => {
                 setEditText(todo.text);
@@ -58,11 +59,11 @@ function TodoItem({ todo, onToggle, onEdit, onDelete, readOnly }) {
             >
               {" "}
               Edit{" "}
-            </button>
+            </Button>
           )}
-          <button className="delete" onClick={handleDelete}>
+          <Button className="delete" onClick={handleDelete}>
             Delete
-          </button>
+          </Button>
         </div>
       )}
     </li>

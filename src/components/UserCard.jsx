@@ -1,10 +1,12 @@
+import Button from "./Button";
+
 function UserCard({ user, todoCount, onClick }) {
   return (
-    <button className="user-card" onClick={onClick}>
+    <Button className="user-card" onClick={onClick}>
       <h3>{user.username}</h3>
       <p>{todoCount} todos</p>
       <span>View Todos</span>
-    </button>
+    </Button>
   );
 }
 export default UserCard;
