@@ -1,7 +1,7 @@
-import React from "react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getUsers } from "../utils/auth";
+import Button from "../components/Button";
 
 function Login() {
   const navigate = useNavigate();
@@ -67,9 +67,9 @@ function Login() {
             {message}
           </p>
 
-          <button type="submit" className="auth-btn">
+          <Button type="submit" className="auth-btn">
             Login
-          </button>
+          </Button>
         </form>
 
         <p className="auth-link">

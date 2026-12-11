@@ -1,7 +1,7 @@
-import React from "react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getUsers, saveUsers } from "../utils/auth";
+import Button from "../components/Button";
 
 function Register() {
   const navigate = useNavigate();
@@ -16,6 +16,20 @@ function Register() {
 
     const users = getUsers();
     const registerEmail = email.trim().toLowerCase();
+
+    if (username.trim().length < 3) {
+      setMessage("Name must contain at least 3 characters");
+      return;
+    }
+
+    const passwordRegex =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+    if (!passwordRegex.test(password)) {
+      setMessage(
+        "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number and one special character.",
+      );
+      return;
+    }
 
     if (password !== confirmPassword) {
       setMessage("Passwords do not match.");
@@ -87,7 +101,7 @@ function Register() {
               placeholder="Create a password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              minLength={6}
+              minLength={8}
               required
             />
           </div>
@@ -100,7 +114,7 @@ function Register() {
               placeholder="Confirm your password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              minLength={6}
+              minLength={8}
               required
             />
           </div>
@@ -109,9 +123,9 @@ function Register() {
             {message}
           </p>
 
-          <button type="submit" className="auth-btn">
+          <Button type="submit" className="auth-btn">
             Create Account
-          </button>
+          </Button>
         </form>
 
         <p className="auth-link">

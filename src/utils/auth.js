@@ -1,12 +1,16 @@
 export function getUsers() {
   let users = JSON.parse(localStorage.getItem("todoUsers")) || [];
+
+  const adminEmail = import.meta.env.VITE_ADMIN_EMAIL;
+  const adminPassword = import.meta.env.VITE_ADMIN_PASSWORD;
+
   let admin = users.find((user) => user.role === "admin");
   if (!admin) {
     admin = {
       id: crypto.randomUUID(),
       username: "Admin",
-      email: "admin@gmail.com",
-      password: "admin123",
+      email: adminEmail,
+      password: adminPassword,
       role: "admin",
     };
     users.push(admin);
