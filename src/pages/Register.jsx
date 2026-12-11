@@ -54,8 +54,9 @@ function Register() {
 
     users.push(newUser);
     saveUsers(users);
-    alert("Account created successfully! Please login.");
-    navigate("/login");
+
+    localStorage.setItem("currentTodoUser", newUser.id);
+    navigate("/dashboard");
   }
 
   return (
